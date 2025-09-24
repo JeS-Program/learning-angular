@@ -1,0 +1,19 @@
+<section>
+  @if (isLoggedIn) {
+  <p>Bienvenido, {{ username }}</p>
+  <img (click)="greet()" src="http://github.com/midudev.png" alt="goto" />
+
+  } @else {
+  <p>Inicia sesión</p>
+  <button (click)="isLoggedIn = true">Log In</button>
+
+  }
+  <app-games
+    (addFavotiteEvent)="getFavorite($event)" 
+    username="{{ username }}"
+  ></app-games>
+
+  @if (favGame != ''){
+    <p>Tu juego favorito es {{favGame}}</p>
+  }
+</section>
